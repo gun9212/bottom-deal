@@ -1,23 +1,31 @@
 # BOTTOM DEAL
 
-**손님이 한눈을 팔면 밑장을 빼세요. 손님이 속이면 테이블을 내리치세요.**
+**손님이 한눈을 팔면 밑장을 빼고, 손님이 속이면 테이블을 내리치세요.**
 
-하룻밤 동안 VIP 별실의 딜러가 되어 세 손님을 상대하는 1인칭 블랙잭 게임입니다. 손님마다 정해진 판수 안에 목표액을 채우면 카지노 빚을 전액 탕감받습니다.
+VIP 별실의 블랙잭 딜러가 되어 세 손님을 상대하는 1인칭 심리전 게임입니다. 손님의 시선과 손동작을 읽으며 정해진 판수 안에 목표액을 채우면 카지노 빚을 탕감받습니다.
 
-[**Unity 프로젝트 다운로드**](https://github.com/Codex-Community-Korea/D14-thisis/archive/refs/heads/main.zip) | [실행 방법](#1-unity에서-실행하기) | [연습 따라 하기](#2-진우와-연습하기) | [조작표](#3-첫-판-플레이하기) | [손님별 목표](#4-세-손님-이기기)
+**Campus War: AI Game Build** | thisis 팀 (D14) | 2026년 12월 20일 | Unity / C#
 
-![진우와의 첫 판. 왼쪽에 남은 시간과 합계, 오른쪽에 자금과 의심, 아래에 다섯 조작 버튼이 보입니다.](docs/guide/table.png)
+[**프로젝트 ZIP 받기**](https://github.com/gun9212/bottom-deal/archive/refs/heads/main.zip) | [**실행 순서**](#1-unity에서-실행하기) | [**연습 화면**](#2-진우와-연습하기) | [**팀 원본 저장소**](https://github.com/Codex-Community-Korea/D14-thisis)
 
-**D조 D14 thisis** | Campus War: AI Game Build | 2026년 12월 20일 | 서울대학교 39동
+[![진우와 마주 앉은 게임 화면. 테이블에 두 사람의 패가 놓여 있고 남은 시간과 의심도가 표시됩니다.](docs/guide/table.png)](docs/guide/table.png)
+
+## 개발 하이라이트
+
+- **게임 규칙** — 덱의 윗장과 밑장, 손님의 시선에 따른 의심도, 적발과 오적발을 C# 규칙 코드에서 관리합니다. [판 진행](BottomDeal/Assets/Scripts/Rules/Stage.cs), [시간과 의심도](BottomDeal/Assets/Scripts/Rules/Pressure.cs)
+- **입력과 화면 연출** — 입력 이벤트 시각을 기준으로 적발을 판정하고, 카드가 테이블에 닿을 때 합계를 갱신합니다. 실제 속임수를 적발하면 딜러가 테이블을 내려칩니다. [입력 처리](BottomDeal/Assets/Scripts/UI/DealerTable.cs), [카드 배분 연출](BottomDeal/Assets/Scripts/UI/DealerTable.Deal.cs)
+- **검증** — 고정 시드로 같은 판을 재현해 적발과 자동 배분의 마감 경계를 여러 주사율에서 확인했습니다. 연습, 카드 확인과 배분은 1920×1080과 982×614에서 가상 입력으로 점검했습니다. [개발과 검증 기록](docs/DEVELOPMENT.md)
 
 ## 1. Unity에서 실행하기
 
-1. [프로젝트 ZIP](https://github.com/Codex-Community-Korea/D14-thisis/archive/refs/heads/main.zip)을 내려받아 압축을 풉니다.
-2. Unity Hub에서 **Unity 6.7.1 LTS** (`6000.7.1f1`)를 설치합니다. Unity Hub에 프로젝트를 추가할 때는 압축을 푼 폴더 안의 `BottomDeal/`을 선택하세요. 그 안에 `Assets`, `Packages`, `ProjectSettings`가 나란히 보이면 맞습니다.
+1. [프로젝트 ZIP](https://github.com/gun9212/bottom-deal/archive/refs/heads/main.zip)을 내려받아 압축을 풉니다.
+2. Unity Hub에서 **Unity `6000.7.1f1`**을 설치하고, 압축을 푼 폴더 안의 `BottomDeal/`을 프로젝트로 추가합니다. 이 폴더에는 `Assets`, `Packages`, `ProjectSettings`가 있습니다.
 3. 패키지 설치와 컴파일이 끝나면 Unity의 **Project** 창에서 `Assets → Scenes → SampleScene`을 더블클릭합니다.
 4. 상단 **▶ Play**를 누르고 **Game** 창을 클릭합니다. 타이틀이 뜨면 아래 순서대로 화면마다 <kbd>Enter</kbd>를 한 번씩 누르세요.
 
 **시작하기 → 첫 손님 맞기 → 연습으로 → 연습 시작**
+
+[진우와 연습하기](#2-진우와-연습하기)에서 이어서 진행하세요.
 
 <details>
 <summary>소리 조절과 macOS 앱 빌드 방법</summary>
@@ -114,6 +122,9 @@ Codex로 연습과 본게임 선반의 배치도 검사했습니다. 1920×1080�
 
 ## 제작에 사용한 도구와 자료
 
+<details>
+<summary>엔진, 패키지, 글꼴, 배경음악과 효과음 출처</summary>
+
 ### 엔진, 패키지와 글꼴
 
 버전은 `BottomDeal/` 아래의 `ProjectSettings/ProjectVersion.txt`, `Packages/manifest.json`과 `Packages/packages-lock.json`을 대조했습니다. 패키지 표기는 개발 환경에서 복원된 각 패키지의 `LICENSE.md` 기준입니다. 아래 표에는 프로젝트에서 직접 선언한 패키지 8개를 정리했습니다. Unity 기본 모듈 39개는 프로젝트의 `manifest.json`에 함께 나옵니다.
@@ -171,6 +182,8 @@ Kevin MacLeod (incompetech.com)가 작곡한 아래 네 곡을 [CC BY 4.0](https
 ## 자체 제작 효과음과 크레딧
 
 시작음, 속임수와 빈손 동작에 공통으로 나는 소리, 적발음과 오적발음, 시간 임박과 의심 상승 경고음, 승리음과 패배음은 팀이 직접 합성했습니다. [게임 음원 크레딧](BottomDeal/Assets/StreamingAssets/Credits.txt)과 [Pretendard 라이선스 원문](BottomDeal/Assets/StreamingAssets/Pretendard-LICENSE.txt)은 프로젝트의 StreamingAssets 폴더에 있습니다.
+
+</details>
 
 ## 문서
 
